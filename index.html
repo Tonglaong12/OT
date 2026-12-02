@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คิดโอที</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1c1f24;--mut:#6b7280;--bd:#e3e6ea;--ac:#e8590c;--acx:#fff;--ok:#2b8a3e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--card:#1e2126;--tx:#eef0f3;--mut:#9aa3af;--bd:#2d3239;--ac:#ff8a4c;--acx:#1a1a1a;--ok:#69db7c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--card:#1e2126;--tx:#eef0f3;--mut:#9aa3af;--bd:#2d3239;--ac:#ff8a4c;--acx:#1a1a1a;--ok:#69db7c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"Sarabun","Noto Sans Thai",system-ui,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;min-height:44px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.r{margin-top:10px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--tx)}
+.chk input{width:22px;height:22px;min-height:0}
+button{font:inherit;border:0;border-radius:10px;min-height:46px;padding:0 16px;cursor:pointer}
+.pri{background:var(--ac);color:var(--acx);font-weight:600;width:100%;margin-top:12px}
+.del{background:transparent;color:var(--mut);min-height:36px;padding:0 8px}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tot div{background:var(--bg);border-radius:10px;padding:10px}
+.tot b{display:block;font-size:20px}
+.tot span{font-size:12px;color:var(--mut)}
+.big{grid-column:1/-1;background:var(--ac)!important;color:var(--acx)}
+.big span{color:var(--acx);opacity:.85}.big b{font-size:28px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--bd)}
+.it:first-of-type{border-top:0}
+.it small{color:var(--mut);display:block}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bd);margin-left:6px}
+.tag.h{background:var(--ac);color:var(--acx)}
+.amt{text-align:right;font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:40px;padding:0 14px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.chips button.on{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.note{font-size:12px;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:12px 0}
+.cr{text-align:center;font-size:12px;color:var(--mut);margin:14px 0}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>คิดโอที</h1>
+  <div class="sub">จ.–ศ. ในเวลางาน x1 · นอกเวลางาน x1.5 | วันหยุด ในเวลางาน x1 · นอกเวลางาน x3</div>
+
+  <div class="card">
+    <h2>ตั้งค่า</h2>
+    <div class="g">
+      <div><label>คิดจาก</label>
+        <select id="mode"><option value="salary">เงินเดือน</option><option value="hour">ค่าแรงต่อชั่วโมง</option></select></div>
+      <div><label id="rl">เงินเดือน (บาท)</label><input id="rate" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+    </div>
+    <div class="g r">
+      <div><label>เริ่มงาน</label><input id="ws" type="time" value="08:30"></div>
+      <div><label>เวลางาน (ชม. ไม่รวมพักเที่ยง)</label><input id="wl" type="number" inputmode="decimal" step="0.5" value="8.5"></div>
+    </div>
+    <div class="g r">
+      <div><label>เริ่มพักเที่ยง</label><input id="ls" type="time" value="12:00"></div>
+      <div><label>พักเที่ยง (ชม.)</label><input id="ll" type="number" inputmode="decimal" step="0.5" value="1"></div>
+    </div>
+    <div class="note r" id="info"></div>
+  </div>
+
+  <div class="card">
+    <h2>เพิ่มรายการ</h2>
+    <div><label>วันที่</label><input id="d" type="date"></div>
+    <div class="g r">
+      <div><label>เวลาเข้า</label><input id="s" type="time" value="08:30"></div>
+      <div><label>เวลาออก</label><input id="e" type="time" value="19:00"></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <label class="chk"><input id="hol" type="checkbox"> วันหยุด (เสาร์–อาทิตย์ / นักขัตฤกษ์)</label>
+    <button class="pri" id="add">เพิ่ม</button>
+  </div>
+
+  <div class="card">
+    <h2>สรุป</h2>
+    <div class="tot">
+      <div><b id="t1">0</b><span>ชั่วโมงรวม</span></div>
+      <div><b id="t2">0</b><span>ชั่วโมงนอกเวลางาน</span></div>
+      <div><b id="t3">0</b><span>ค่าโอที (เฉพาะนอกเวลางาน)</span></div>
+      <div><b id="t4">0</b><span>ในเวลางาน วันหยุด (x1)</span></div>
+      <div class="big"><span>รวมทั้งหมด (บาท)</span><b id="t5">0</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>รายการ</h2>
+    <div id="list"></div>
+  </div>
+  <div class="cr">By. Tonglaong</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='ot-calc-v1';
+let st={mode:'salary',rate:'',ws:'08:30',wl:'8.5',ls:'12:00',ll:'1',items:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)st=Object.assign(st,x)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const tm=v=>{const [h,m]=(v||'0:0').split(':').map(Number);return h*60+m};
+const f=(n,d=2)=>n.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fh=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return h+' ชม. '+(r?r+' น.':'')};
+const hourly=()=>{const r=parseFloat(st.rate)||0;return st.mode==='salary'?r/30/8:r};
+const dstr=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+(+y+543)};
+const dow=d=>['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][new Date(d+'T00:00:00').getDay()];
+function calc(it){
+  let a=tm(it.s),b=tm(it.e);if(b<=a)b+=1440;
+  const L0=tm(st.ls),L1=L0+(parseFloat(st.ll)||0)*60;
+  const w0=tm(st.ws),w1=w0+((parseFloat(st.wl)||0)+(parseFloat(st.ll)||0))*60;
+  const ov=(x0,x1)=>Math.max(0,Math.min(b,x1)-Math.max(a,x0));
+  const lunch=ov(L0,L1);
+  const inside=ov(w0,w1)-lunch;
+  const total=b-a-lunch,out=total-inside,mult=it.hol?3:1.5,r=hourly();
+  return{total,inside,out,mult,payIn:it.hol?inside/60*r:0,payOut:out/60*r*mult};
+}
+function render(){
+  $('mode').value=st.mode;$('rate').value=st.rate;$('ws').value=st.ws;$('wl').value=st.wl;$('ls').value=st.ls;$('ll').value=st.ll;
+  $('rl').textContent=st.mode==='salary'?'เงินเดือน (บาท)':'ค่าแรง/ชม. (บาท)';
+  const wl=parseFloat(st.wl)||0,end=tm(st.ws)+(wl+(parseFloat(st.ll)||0))*60;
+  const p=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(Math.round(n%60)).padStart(2,'0');
+  $('info').textContent='เวลางาน '+st.ws+'–'+p(end)+' ('+wl+' ชม. ไม่รวมพักเที่ยง '+st.ll+' ชม.) · ค่าแรง '+f(hourly())+' บาท/ชม.'+(st.mode==='salary'?' (เงินเดือน ÷ 30 ÷ 8)':'');
+  let T=0,O=0,PO=0,PI=0;
+  const L=$('list');L.innerHTML='';
+  if(!st.items.length)L.innerHTML='<div class="empty">ยังไม่มีรายการ</div>';
+  st.items.slice().sort((x,y)=>y.d.localeCompare(x.d)).forEach(it=>{
+    const c=calc(it);T+=c.total;O+=c.out;PO+=c.payOut;PI+=c.payIn;
+    const row=document.createElement('div');row.className='it';
+    row.innerHTML='<div><div>'+dow(it.d)+' '+dstr(it.d)+'<span class="tag'+(it.hol?' h':'')+'">'+(it.hol?'วันหยุด x3':'วันทำงาน x1.5')+'</span></div><small>'+it.s+'–'+it.e+' · นอกเวลา '+fh(c.out)+'</small></div><div style="display:flex;align-items:center;gap:4px"><div class="amt">'+f(c.payIn+c.payOut)+'</div><button class="del" aria-label="ลบ">✕</button></div>';
+    row.querySelector('.del').onclick=()=>{st.items=st.items.filter(x=>x!==it&&x.id!==it.id);save();render()};
+    L.appendChild(row);
+  });
+  $('t1').textContent=fh(T);$('t2').textContent=fh(O);$('t3').textContent=f(PO);$('t4').textContent=f(PI);$('t5').textContent=f(PO+PI);
+}
+['rate','ws','wl','ls','ll'].forEach(id=>$(id).addEventListener('change',()=>{st[id]=$(id).value;save();render()}));
+$('mode').onchange=()=>{st.mode=$('mode').value;save();render()};
+const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+$('d').value=today();
+const CH=['17:00','18:00','19:00','20:00','21:00','22:00'];
+function chips(){const c=$('chips');c.innerHTML='';CH.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;if($('e').value===t)b.className='on';b.onclick=()=>{$('e').value=t;chips()};c.appendChild(b)})}
+$('e').addEventListener('change',chips);chips();
+const autoHol=()=>{const g=new Date($('d').value+'T00:00:00').getDay();$('hol').checked=(g===0||g===6)};
+$('d').addEventListener('change',autoHol);autoHol();
+$('add').onclick=()=>{
+  if(!$('d').value||!$('s').value||!$('e').value)return;
+  st.items.push({id:Date.now(),d:$('d').value,s:$('s').value,e:$('e').value,hol:$('hol').checked});
+  save();render();
+};
+render();
+</script>
+</body>
+</html>
